@@ -116,7 +116,6 @@ fn find_scheme_start(s: &str) -> (Option<usize>, Option<char>) {
             'a'..='z' | 'A'..='Z' => first = Some(i),
             '0'..='9' => special = Some(i),
             '+' | '-' | '.' => {}
-            '@' => return (None, None),
             c if QUOTES.contains(&c) => {
                 // Check if there's a quote before the scheme,
                 // and stop once we encounter one of those quotes.

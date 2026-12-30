@@ -36,6 +36,15 @@ fn schemes() {
 }
 
 #[test]
+fn at_sign_before_scheme() {
+    assert_linked("@https://example.org", "@|https://example.org|");
+    assert_urls_without_protocol(
+        "@example.org @https://example.org/path",
+        "@example.org @|https://example.org/path|",
+    );
+}
+
+#[test]
 fn authority() {
     assert_not_linked("ab://");
     assert_not_linked("file://");
